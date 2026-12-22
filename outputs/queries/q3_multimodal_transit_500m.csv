@@ -1,0 +1,21 @@
+﻿green_space_id,park_name,district_name,green_category,area_m2,transit_stops_within_500m,accessible_stops_within_500m,nearest_stop_m,multimodal_access_tier
+3,Ankaraspor Kulübü,Çankaya,garden,13390.6,11,10,286.3,HIGH_INCLUSIVE_TRANSIT
+444,Abdi İpekçi Parkı,Çankaya,park,47635.2,7,6,138.8,HIGH_INCLUSIVE_TRANSIT
+278,Nursultan Nazarbayev Parkı,Keçiören,park,91175.3,5,4,132.4,HIGH_INCLUSIVE_TRANSIT
+103,Türkmenistan Parkı,Etimesgut,park,24472.7,5,4,154.5,HIGH_INCLUSIVE_TRANSIT
+145,Ziya Gökalp Sosyal Tesisleri,Etimesgut,park,11199.0,5,2,115.6,HIGH_INCLUSIVE_TRANSIT
+72,Ulus 100. Yıl Meydanı,Altındağ,park,8198.0,5,4,54.6,HIGH_INCLUSIVE_TRANSIT
+305,Etimesgut Belediyesi Atatürk Emekliler Konağı ve Çay Bahçesi,Sincan,park,6960.4,5,4,231.5,HIGH_INCLUSIVE_TRANSIT
+340,Şeyh Şamil Parkı,Sincan,park,6607.2,5,3,160.6,HIGH_INCLUSIVE_TRANSIT
+41,Ali Dinçer Parkı,Etimesgut,park,125343.5,4,4,408.3,HIGH_INCLUSIVE_TRANSIT
+226,Cumhuriyet Parkı,Çankaya,park,20429.7,4,3,335.4,HIGH_INCLUSIVE_TRANSIT
+71,Akköprü Parkı,Keçiören,park,8428.2,4,2,281.8,HIGH_INCLUSIVE_TRANSIT
+22,Şehit Yasin Saraç Parkı,Sincan,park,7044.8,4,3,238.2,HIGH_INCLUSIVE_TRANSIT
+318,Cantürk Parkı,Yenimahalle,park,6948.3,4,3,89.4,HIGH_INCLUSIVE_TRANSIT
+122,Ağaçlık Alan,Keçiören,park,5153.8,4,4,94.5,HIGH_INCLUSIVE_TRANSIT
+240,Öveçler Vadisi,Çankaya,park,111886.8,3,2,252.1,HIGH_INCLUSIVE_TRANSIT
+177,Kayalar Parkı,Yenimahalle,park,47180.2,3,1,91.5,MODERATE_TRANSIT
+441,Fatih Sultan Mehmet Parkı,Keçiören,park,37744.2,3,2,412.2,HIGH_INCLUSIVE_TRANSIT
+193,Alparslan Türkeş Parkı,Yenimahalle,park,25934.5,3,3,158.6,HIGH_INCLUSIVE_TRANSIT
+440,Yunus Emre Parkı,Çankaya,park,25861.0,3,3,232.2,HIGH_INCLUSIVE_TRANSIT
+242,İstiklal Parkı,Etimesgut,park,16545.3,3,3,234.2,HIGH_INCLUSIVE_TRANSIT
