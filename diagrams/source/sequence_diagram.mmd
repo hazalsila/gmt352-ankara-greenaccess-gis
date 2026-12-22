@@ -1,0 +1,45 @@
+sequenceDiagram
+    actor Citizen
+    participant Portal as :WebGISPortal
+    participant Validator as :SpatialValidator
+    participant DB as :PostGISDatabase
+    participant Planner as :UrbanPlannerConsole
+    participant Tech as :MaintenanceApp
+    participant SDG as :SDG1171Engine
+
+    Citizen->>Portal: 1: submitReport(greenSpaceId, category, lat, lon, consent=true)
+    activate Portal
+    Portal->>Validator: 1.1: verifyKVKKAndSpatialMatch(greenSpaceId, lat, lon)
+    activate Validator
+    Validator->>DB: 1.1.1: ST_DWithin(reportGeom, greenSpaceGeom, 50m)
+    activate DB
+    DB-->>Validator: spatialMatchResult
+    deactivate DB
+
+    alt [point inside or within 50m of green space]
+        Validator-->>Portal: 1.2: validationOK(snappedGeom)
+        Portal->>DB: 1.2.1: INSERT INTO citizen_report (status='SUBMITTED')
+        activate DB
+        DB-->>Portal: reportId
+        deactivate DB
+        Portal-->>Citizen: 1.2.2: displayConfirmation(reportId)
+        Portal->>Planner: 1.3: notifyNewReport(reportId, severity)
+        activate Planner
+        Planner->>DB: 1.3.1: UPDATE citizen_report SET status='VERIFIED'
+        Planner->>DB: 1.3.2: INSERT INTO maintenance_action (work_status='SCHEDULED')
+        Planner->>Tech: 1.4: dispatchWorkOrder(actionId, parkGeom)
+        deactivate Planner
+        activate Tech
+        Tech->>DB: 1.4.1: UPDATE maintenance_action SET work_status='COMPLETED', cost_try
+        Tech->>DB: 1.4.2: UPDATE citizen_report SET status='RESOLVED'
+        deactivate Tech
+        DB->>SDG: 1.5: refreshNeighborhoodAccessibilityKPIs()
+        activate SDG
+        SDG-->>Planner: 1.5.1: updatedSDG1171Dashboard
+        deactivate SDG
+    else [outside mapped green space bounds]
+        Validator-->>Portal: 1.6: validationError("Location outside mapped park")
+        Portal-->>Citizen: 1.6.1: displayLocationError()
+    end
+    deactivate Validator
+    deactivate Portal

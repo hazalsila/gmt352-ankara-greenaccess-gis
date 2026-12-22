@@ -1,0 +1,33 @@
+flowchart LR
+    Citizen([Citizen / Vulnerable Resident])
+    Surveyor([Field Geomatics Surveyor])
+    Planner([Urban Planner / GIS Analyst])
+    Technician([Maintenance Technician])
+    Policy([Policy Maker / SDG Reporter])
+
+    subgraph SYS["Ankara GreenAccess GIS"]
+        UC1((Search Accessible Green Spaces))
+        UC2((Submit Geotagged Incident Report))
+        UC3((Conduct GNSS Accessibility Audit))
+        UC4((Verify Report & Dispatch Work Order))
+        UC5((Execute & Close Maintenance Action))
+        UC6((Compute UN SDG 11.7.1 & 11.2.1 Metrics))
+        UC7((Validate Spatial Geometry & KVKK Consent))
+        UC8((Compute 300m / 400m / 500m Spatial Buffers))
+        UC9((Trigger Priority Accessibility Intervention))
+    end
+
+    Citizen --> UC1
+    Citizen --> UC2
+    Surveyor --> UC3
+    Planner --> UC4
+    Planner --> UC6
+    Technician --> UC5
+    Policy --> UC6
+
+    UC1 -. "<<include>>" .-> UC8
+    UC2 -. "<<include>>" .-> UC7
+    UC3 -. "<<include>>" .-> UC7
+    UC6 -. "<<include>>" .-> UC8
+    UC9 -. "<<extend>>" .-> UC3
+    UC9 -. "<<extend>>" .-> UC4

@@ -1,0 +1,124 @@
+classDiagram
+    class Neighborhood {
+        +int neighborhoodId
+        +long osmId
+        +String name
+        +String districtName
+        +int population
+        +double builtUpAreaM2
+        +double elderlyPct
+        +double disabledPct
+        +Point geom
+        +calcGreenSpaceShare() double
+        +calcPerCapitaGreenM2() double
+        +calcVulnerabilityIndex() double
+    }
+
+    class GreenSpace {
+        +int greenSpaceId
+        +long osmId
+        +String name
+        +String greenCategory
+        +double areaM2
+        +boolean isPublicFree
+        +boolean wheelchairAccessible
+        +boolean hasLighting
+        +double canopyCoverPct
+        +String dataSource
+        +Geometry geom
+        +calcTransitConnectivity(double radiusM) int
+        +getLatestAuditScore() double
+    }
+
+    class TransitStop {
+        +int transitStopId
+        +long osmId
+        +String stopName
+        +String transitType
+        +boolean wheelchairBoarding
+        +String operatorName
+        +Point geom
+        +distanceToParkM(GreenSpace gs) double
+    }
+
+    class StakeholderUser {
+        <<abstract>>
+        +int userId
+        +String userCode
+        +String role
+        +String affiliationUnit
+        +DateTime registeredAt
+        +boolean isActive
+        +authenticate() boolean
+    }
+
+    class Citizen {
+        +searchAccessibleParks(Point loc, double radiusM) List
+        +submitGeotaggedReport(GreenSpace gs, String category) CitizenReport
+    }
+
+    class FieldSurveyor {
+        +String gnssDeviceId
+        +recordAccessibilityAudit(GreenSpace gs) AccessibilityAudit
+        +verifyOSMGeometry(GreenSpace gs) boolean
+    }
+
+    class UrbanPlanner {
+        +computeSDG1171Metrics(String district) Report
+        +dispatchMaintenance(CitizenReport r) MaintenanceAction
+    }
+
+    class MaintenanceTechnician {
+        +String crewCode
+        +updateWorkStatus(MaintenanceAction a, String status) void
+        +logRepairCost(MaintenanceAction a, double costTry) void
+    }
+
+    class AccessibilityAudit {
+        +int auditId
+        +Date auditDate
+        +boolean wheelchairRampOk
+        +double pathwaySlopePct
+        +int lightingScore
+        +int safetyScore
+        +double overallScore
+        +double gnssAccuracyM
+        +String complianceStatus
+        +evaluateTS9111Compliance() String
+    }
+
+    class CitizenReport {
+        +int reportId
+        +String issueCategory
+        +String severityLevel
+        +String status
+        +DateTime reportedAt
+        +Point geom
+        +String description
+        +validateSpatialBounds(GreenSpace gs) boolean
+    }
+
+    class MaintenanceAction {
+        +int actionId
+        +String actionType
+        +String workStatus
+        +DateTime startedAt
+        +DateTime completedAt
+        +double costTry
+        +calcResolutionDays() double
+    }
+
+    Neighborhood o-- "*" GreenSpace : aggregates
+    Neighborhood o-- "*" TransitStop : aggregates
+    StakeholderUser <|-- Citizen : IS-A
+    StakeholderUser <|-- FieldSurveyor : IS-A
+    StakeholderUser <|-- UrbanPlanner : IS-A
+    StakeholderUser <|-- MaintenanceTechnician : IS-A
+    GreenSpace "1" --> "0..*" AccessibilityAudit : audited by
+    GreenSpace "1" --> "0..*" CitizenReport : reported at
+    GreenSpace "1" --> "0..*" MaintenanceAction : maintained via
+    FieldSurveyor "1" --> "0..*" AccessibilityAudit : conducts
+    Citizen "1" --> "0..*" CitizenReport : submits
+    MaintenanceTechnician "1" --> "0..*" MaintenanceAction : executes
+    CitizenReport "0..1" --> "0..*" MaintenanceAction : triggers
+    AccessibilityAudit "0..1" --> "0..*" MaintenanceAction : triggers

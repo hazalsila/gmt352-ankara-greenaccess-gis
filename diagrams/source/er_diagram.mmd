@@ -1,0 +1,100 @@
+erDiagram
+    NEIGHBORHOOD {
+        int neighborhood_id PK
+        bigint osm_id
+        varchar name
+        varchar district_name
+        int population
+        float built_up_area_m2
+        numeric elderly_pct
+        numeric child_pct
+        numeric disabled_pct
+        geometry geom_point_4326
+    }
+
+    GREEN_SPACE {
+        int green_space_id PK
+        bigint osm_id
+        varchar name
+        varchar green_category
+        int neighborhood_id FK
+        float area_m2
+        boolean is_public_free
+        boolean wheelchair_accessible
+        boolean has_lighting
+        numeric canopy_cover_pct
+        varchar data_source
+        geometry geom_4326
+    }
+
+    TRANSIT_STOP {
+        int transit_stop_id PK
+        bigint osm_id
+        varchar stop_name
+        varchar transit_type
+        int neighborhood_id FK
+        boolean wheelchair_boarding
+        varchar operator_name
+        geometry geom_point_4326
+    }
+
+    STAKEHOLDER_USER {
+        int user_id PK
+        varchar user_code UK
+        varchar role
+        varchar affiliation_unit
+        int home_neighborhood_id FK
+        timestamp registered_at
+        boolean is_active
+    }
+
+    ACCESSIBILITY_AUDIT {
+        int audit_id PK
+        int green_space_id FK
+        int surveyor_id FK
+        date audit_date
+        boolean wheelchair_ramp_ok
+        numeric pathway_slope_pct
+        int lighting_score
+        int safety_score
+        numeric overall_accessibility_score
+        numeric gnss_accuracy_m
+        varchar compliance_status
+    }
+
+    CITIZEN_REPORT {
+        int report_id PK
+        int green_space_id FK
+        int reporter_id FK
+        varchar issue_category
+        varchar severity_level
+        varchar status
+        timestamp reported_at
+        geometry geom_point_4326
+        text description
+    }
+
+    MAINTENANCE_ACTION {
+        int action_id PK
+        int green_space_id FK
+        int report_id FK
+        int audit_id FK
+        int technician_id FK
+        varchar action_type
+        varchar work_status
+        timestamp started_at
+        timestamp completed_at
+        numeric cost_try
+    }
+
+    NEIGHBORHOOD ||--o{ GREEN_SPACE : contains
+    NEIGHBORHOOD ||--o{ TRANSIT_STOP : serves
+    NEIGHBORHOOD ||--o{ STAKEHOLDER_USER : resides_or_assigned
+    GREEN_SPACE ||--o{ ACCESSIBILITY_AUDIT : audited_by
+    STAKEHOLDER_USER ||--o{ ACCESSIBILITY_AUDIT : conducts
+    GREEN_SPACE ||--o{ CITIZEN_REPORT : receives
+    STAKEHOLDER_USER ||--o{ CITIZEN_REPORT : submits
+    GREEN_SPACE ||--o{ MAINTENANCE_ACTION : maintained_via
+    CITIZEN_REPORT |o--o{ MAINTENANCE_ACTION : triggers
+    ACCESSIBILITY_AUDIT |o--o{ MAINTENANCE_ACTION : triggers
+    STAKEHOLDER_USER ||--o{ MAINTENANCE_ACTION : executes
